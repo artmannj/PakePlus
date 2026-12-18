@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Venda de Frangos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="data-grande"></div>
+    <h1>🐔 Venda de Frangos</h1>
+    <div class="marca">Artmann Softwares</div>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="cadastro.html">📝 Cadastro</a>
+    <a href="historico.html">📊 Histórico</a>
+    <button class="sair" onclick="sair()">🚪 Sair</button>
+  </nav>
+
+  <main>
+    <!-- Abertura do dia -->
+    <section id="abertura-dia" style="display:none">
+      <h2>Abertura do dia — informe as quantidades disponíveis</h2>
+      <form id="form-abertura">
+        <div id="campos-quantidade"></div>
+        <button type="submit">Abrir dia de venda</button>
+      </form>
+    </section>
+
+    <!-- Tela de venda -->
+    <section id="tela-venda" style="display:none">
+      <div class="venda-grid">
+
+        <!-- ESQUERDA: BILHETE -->
+        <div class="coluna-bilhete">
+          <h2 class="titulo-bilhete">🧾 Bilhete de Venda</h2>
+          <div id="bilhete"></div>
+
+          <div class="totais">
+            <span class="label-total">Total da compra</span>
+            <span id="total-compra">R$ 0,00</span>
+          </div>
+
+          <div class="acoes-venda">
+            <button id="confirmar-venda">✅ Confirmar venda</button>
+            <button id="emitir-comanda">🧾 Comanda (F2)</button>
+            <button id="cancelar-venda">❌ Cancelar</button>
+          </div>
+        </div>  <!-- 👈 ESTA LINHA ESTAVA FALTANDO -->
+
+        <!-- DIREITA: ESTOQUE -->
+        <aside class="coluna-estoque">
+          <h2 class="titulo-estoque">📦 Estoque</h2>
+          <div id="estoque-restante"></div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/venda.js"></script>
+  <script>
+    function sair() {
+      if (confirm('Deseja realmente sair do sistema?')) {
+        window.location.href = 'about:blank';
+      }
+    }
+  </script>
+</body>
+</html>
